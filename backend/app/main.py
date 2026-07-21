@@ -14,8 +14,9 @@ app = FastAPI(title="Order Support Multi-Agent Demo")
 app.add_middleware(
     CORSMiddleware,
     # Next dev falls back to another port when 3000 is taken, so allow any localhost port;
-    # Vercel prod/preview deployments always live under *.vercel.app.
-    allow_origin_regex=r"http://localhost:\d+|https://[\w-]+\.vercel\.app",
+    # Vercel prod/preview deployments always live under *.vercel.app; any subdomain of
+    # sheerazai.org covers the custom domain (whatever prefix it ends up using).
+    allow_origin_regex=r"http://localhost:\d+|https://[\w-]+\.vercel\.app|https://([\w-]+\.)*sheerazai\.org",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
