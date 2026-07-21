@@ -181,6 +181,19 @@ async def call_model(
     )
 
 
+async def classify_injection_risk(model: str, user_text: str) -> float:
+    """Run a bare classifier model (e.g. llama-prompt-guard) that returns a raw
+    injection-probability score as its message content, not a chat response."""
+    response = await get_client().chat.completions.create(
+        model=model,
+        messages=[{"role": "user", "content": user_text}],
+    )
+    try:
+        return float(response.choices[0].message.content)
+    except (TypeError, ValueError):
+        return 1.0  # fail closed: treat unparseable output as maximally suspicious
+
+
 def tool_result_message(tool_call_id: str, name: str, result: Any) -> dict[str, Any]:
     return {"role": "tool", "tool_call_id": tool_call_id, "name": name, "content": str(result)}
 

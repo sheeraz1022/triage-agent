@@ -27,7 +27,8 @@ def _now_ms() -> float:
 
 
 async def _run_guardrails(state: ConversationState, user_text: str) -> bool:
-    """Run both checks in a single Groq call (keeps per-turn API usage low on free-tier quotas)."""
+    """Run relevance (qwen) and jailbreak (prompt-guard) checks concurrently, each on its own
+    separately rate-limited Groq model."""
     result = await run_guardrails(user_text)
     timestamp = _now_ms()
     checks = [
